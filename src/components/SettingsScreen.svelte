@@ -3,6 +3,7 @@
   import Modal from './Modal.svelte';
   import { app, goBack } from '../lib/store.svelte';
   import { buildCsv } from '../lib/csv';
+  import { SEED_COUNT } from '../lib/seed';
 
   let busy = $state(false);
   let pending = $state<File | null>(null);
@@ -50,6 +51,12 @@
     }
   }
 
+  const loadSeed = () => run(async () => {
+    const n = await app.loadSeedSpots();
+    if (n === 0) return 'All ' + SEED_COUNT + ' TendieDex spots are already on your list';
+    return 'Added ' + n + ' TendieDex spot' + (n === 1 ? '' : 's');
+  });
+
   const exportZip = () => run(async () => {
     const { bytes, count } = await app.exportBackup();
     const ok = await deliver(new Blob([bytes as BlobPart], { type: 'application/zip' }), 'my-tendie-list-backup-' + today() + '.zip');
@@ -87,6 +94,11 @@
   <button class="filled-btn" disabled={busy} onclick={exportZip}>Export backup (.zip)</button>
   <button class="outlined-btn wide" disabled={busy} onclick={() => importInput.click()}>Import backup (.zip)</button>
   <input bind:this={importInput} type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden onchange={onPick} />
+  <hr />
+  <h2>TendieDex spots</h2>
+  <p>Add any of the {SEED_COUNT} TendieDex starter spots (with their logos) that aren't on your list yet.
+    Spots already on your list, including their ratings and photos, are left exactly as they are.</p>
+  <button class="outlined-btn wide" disabled={busy} onclick={loadSeed}>Load TendieDex spots</button>
   <hr />
   <h2>Spreadsheet</h2>
   <p>Export every spot with its scores, price, pros and cons as a CSV that opens in Excel.</p>

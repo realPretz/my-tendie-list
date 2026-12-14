@@ -73,3 +73,6 @@ export function blankSpot(name: string, category: Category, now = Date.now()): N
     seeded: false, createdAt: now, ratedAt: null,
   };
 }
+
+/** A spot as stored. `seedId` is web-only: set on spots loaded from the TendieDex seed. */
+export type StoredSpot = Spot & { seedId?: string };

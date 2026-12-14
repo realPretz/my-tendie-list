@@ -2,6 +2,11 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildZip, decodeBackup, encodeBackup, FORMAT, isSafeEntry, planImport, readZip } from '../src/lib/backupCodec';
 import * as db from '../src/lib/db';
+
+// Sets up a list the way the previous version did on first run (auto-seeded).
+async function initLegacy() {
+  await db.completeWelcome('tendiedex');
+}
 import { blankSpot, type Photo, type Spot } from '../src/lib/types';
 import { zipSync, strToU8 } from 'fflate';
 
@@ -74,8 +79,8 @@ describe('IndexedDB backup round-trip', () => {
   });
 
   it('seeds the 49 TendieDex spots once, all unrated', async () => {
-    await db.ensureSeeded();
-    await db.ensureSeeded();
+    await initLegacy();
+    await initLegacy();
     const spots = await db.allSpots();
     expect(spots).toHaveLength(49);
     expect(spots.every((s) => s.status === 'PLAN_TO_TRY' && s.flavor == null && s.seeded)).toBe(true);
@@ -84,7 +89,7 @@ describe('IndexedDB backup round-trip', () => {
   });
 
   it('exports and re-imports spots, logos and photos', async () => {
-    await db.ensureSeeded();
+    await initLegacy();
     const [first] = await db.allSpots();
     await db.putImage({ name: 'logo_aaaaaaaa-bbb.png', kind: 'logo', blob: new Blob([new Uint8Array([9, 9])], { type: 'image/png' }) });
     await db.saveSpot({ ...first, flavor: 5, texture: 3, status: 'TRIED', ratedAt: 77, logoFile: 'logo_aaaaaaaa-bbb.png', pros: ['crispy'] });
@@ -105,7 +110,7 @@ describe('IndexedDB backup round-trip', () => {
     const logo = await db.getImage('logo_aaaaaaaa-bbb.png');
     expect(new Uint8Array(await logo!.blob.arrayBuffer())).toEqual(new Uint8Array([9, 9]));
     // import marks the app as seeded so starter spots are not re-added
-    await db.ensureSeeded();
+    await initLegacy();
     expect(await db.allSpots()).toHaveLength(49);
   });
 });

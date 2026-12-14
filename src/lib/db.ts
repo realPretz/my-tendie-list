@@ -1,8 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { NewPhoto, NewSpot, Photo, Spot } from './types';
+import type { NewPhoto, NewSpot, Photo, Spot, StoredSpot } from './types';
 import { buildZip, encodeBackup, LOGOS, PHOTOS, planImport, readZip } from './backupCodec';
-import seedJson from './seed_spots.json';
-import { parseCategory } from './types';
+import { SEED, missingSeedEntries, nameKey, seedSpot } from './seed';
 
 export interface StoredImage { name: string; kind: 'logo' | 'photo'; blob: Blob }
 
@@ -35,27 +34,86 @@ export async function closeDb() {
   dbp = null;
 }
 
-const SEEDED = 'seeded_v1';
+/**
+ * Set once the list has been initialized: the user answered the first-visit prompt, restored a backup,
+ * or the app was already in use before the prompt existed (earlier versions set 'seeded_v1').
+ */
+const INITIALIZED = 'initialized_v1';
+const LEGACY_SEEDED = 'seeded_v1';
+/** 'tendiedex' | 'empty' | 'backup' | 'existing': what initialized the list. */
+const INIT_CHOICE = 'init_choice';
+
+export type InitChoice = 'tendiedex' | 'empty';
 
 export function seedSpots(now = Date.now()): NewSpot[] {
-  return (seedJson as { name: string; category: string; logo?: string | null }[]).map((s, i) => ({
-    name: s.name, category: parseCategory(s.category), status: 'PLAN_TO_TRY',
-    flavor: null, texture: null, visualAppeal: null, value: null, price: '', pros: [], cons: [],
-    logoAsset: s.logo ?? null, logoFile: null, seeded: true, createdAt: now + i, ratedAt: null,
-  }));
+  return SEED.map((e, i) => seedSpot(e, now + i));
 }
 
-/** Loads the TendieDex starter spots (unrated, Plan to Try) the first time the app opens. */
-export async function ensureSeeded(): Promise<void> {
+/**
+ * True when the first-visit welcome prompt should be shown: the database has never been initialized.
+ * Earlier installs (meta 'seeded_v1') and any database that already holds spots count as initialized,
+ * and are marked so without changing their data.
+ */
+export async function needsWelcome(): Promise<boolean> {
   const d = await db();
   const tx = d.transaction(['spots', 'meta'], 'readwrite');
-  if (!(await tx.objectStore('meta').get(SEEDED))) {
-    if ((await tx.objectStore('spots').count()) === 0) {
-      for (const s of seedSpots()) await tx.objectStore('spots').add(s as Spot);
+  const meta = tx.objectStore('meta');
+  let needed = false;
+  if (!(await meta.get(INITIALIZED))) {
+    if ((await meta.get(LEGACY_SEEDED)) || (await tx.objectStore('spots').count()) > 0) {
+      await meta.put(true, INITIALIZED);
+      await meta.put('existing', INIT_CHOICE);
+    } else {
+      needed = true;
     }
-    await tx.objectStore('meta').put(true, SEEDED);
   }
   await tx.done;
+  return needed;
+}
+
+/**
+ * Records the first-visit choice. Only acts while the list is uninitialized and empty,
+ * so it can never overwrite data. Returns the number of TendieDex spots loaded.
+ */
+export async function completeWelcome(choice: InitChoice, now = Date.now()): Promise<number> {
+  const d = await db();
+  const tx = d.transaction(['spots', 'meta'], 'readwrite');
+  const meta = tx.objectStore('meta');
+  let added = 0;
+  const fresh = !(await meta.get(INITIALIZED)) && !(await meta.get(LEGACY_SEEDED)) && (await tx.objectStore('spots').count()) === 0;
+  if (fresh) {
+    if (choice === 'tendiedex') {
+      for (const s of seedSpots(now)) { await tx.objectStore('spots').add(s as Spot); added++; }
+    }
+    await meta.put(true, INITIALIZED);
+    await meta.put(choice, INIT_CHOICE);
+  }
+  await tx.done;
+  return added;
+}
+
+export async function initChoice(): Promise<string | undefined> {
+  return (await (await db()).get('meta', INIT_CHOICE)) as string | undefined;
+}
+
+/**
+ * Adds the TendieDex seed spots that are not in the list yet (matched by seed ID, then by
+ * case-insensitive name). Existing spots, ratings and photos are never changed. Returns how many were added.
+ */
+export async function loadMissingSeedSpots(now = Date.now()): Promise<number> {
+  const d = await db();
+  const tx = d.transaction(['spots', 'meta'], 'readwrite');
+  const store = tx.objectStore('spots');
+  const existing = (await store.getAll()) as StoredSpot[];
+  const missing = missingSeedEntries(existing);
+  for (const [i, e] of missing.entries()) await store.add(seedSpot(e, now + i) as unknown as Spot);
+  const meta = tx.objectStore('meta');
+  if (!(await meta.get(INITIALIZED))) {
+    await meta.put(true, INITIALIZED);
+    await meta.put('existing', INIT_CHOICE);
+  }
+  await tx.done;
+  return missing.length;
 }
 
 export async function allSpots(): Promise<Spot[]> { return (await db()).getAll('spots'); }
@@ -146,10 +204,17 @@ function mimeFor(name: string): string {
 export async function importBackupZip(bytes: Uint8Array): Promise<number> {
   const { file, images } = readZip(bytes);
   const { spots, photos } = planImport(file, images);
+  // seedId is not stored in backups: recover it for seed spots whose name still matches a TendieDex spot,
+  // so "Load TendieDex spots" can recognize them by seed ID even if they are renamed later.
+  const seedIdByName = new Map(SEED.map((e) => [nameKey(e.name), e.id]));
+  const tagged: StoredSpot[] = spots.map((s) => {
+    const id = s.seeded ? seedIdByName.get(nameKey(s.name)) : undefined;
+    return id ? { ...s, seedId: id } : s;
+  });
   const d = await db();
   const tx = d.transaction(['spots', 'photos', 'images', 'meta'], 'readwrite');
   await Promise.all([tx.objectStore('spots').clear(), tx.objectStore('photos').clear(), tx.objectStore('images').clear()]);
-  for (const s of spots) await tx.objectStore('spots').put(s);
+  for (const s of tagged) await tx.objectStore('spots').put(s);
   for (const p of photos) await tx.objectStore('photos').add(p as Photo);
   const usedLogos = new Set(spots.map((s) => s.logoFile).filter(Boolean));
   for (const [path, data] of images) {
@@ -159,7 +224,9 @@ export async function importBackupZip(bytes: Uint8Array): Promise<number> {
     if (!isLogo && !photos.some((p) => p.fileName === name)) continue;
     await tx.objectStore('images').put({ name, kind: isLogo ? 'logo' : 'photo', blob: new Blob([data as BlobPart], { type: mimeFor(name) }) });
   }
-  await tx.objectStore('meta').put(true, SEEDED);
+  const meta = tx.objectStore('meta');
+  await meta.put(true, INITIALIZED);
+  if (!(await meta.get(INIT_CHOICE))) await meta.put('backup', INIT_CHOICE);
   await tx.done;
   return spots.length;
 }

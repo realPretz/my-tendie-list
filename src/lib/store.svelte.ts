@@ -3,6 +3,8 @@ import { blankSpot } from './types';
 import type { ListTab, SortOption } from './listLogic';
 import * as db from './db';
 import { newLogoName, newPhotoName, processLogo, processPhoto } from './images';
+import { cacheSeedLogos, seedLogoBlob, SEED_LOGO_PREFIX } from './logos';
+import type { InitChoice } from './db';
 
 class AppState {
   spots = $state<Spot[]>([]);
@@ -15,6 +17,9 @@ class AppState {
   persisted = $state<boolean | null>(null);
   /** Bumped whenever images change, so views re-read them. */
   imageVersion = $state(0);
+  /** First-visit welcome prompt (only while the database has never been initialized). */
+  welcome = $state(false);
+  welcomeBusy = $state(false);
 
   private queue: Promise<unknown> = Promise.resolve();
   private urls = new Map<string, string>();
@@ -29,16 +34,49 @@ class AppState {
 
   async init() {
     try {
-      await db.ensureSeeded();
+      this.welcome = await db.needsWelcome();
       await this.reload();
     } catch (e) {
       this.showToast('Could not open storage: ' + (e as Error).message);
     }
     this.loaded = true;
+    void this.warmLogos();
     try {
       if (navigator.storage?.persisted) this.persisted = await navigator.storage.persisted();
       if (!this.persisted && navigator.storage?.persist) this.persisted = await navigator.storage.persist();
     } catch { /* not supported */ }
+  }
+
+  /** Answers the first-visit prompt. */
+  async chooseWelcome(choice: InitChoice) {
+    if (this.welcomeBusy) return;
+    this.welcomeBusy = true;
+    try {
+      const n = await this.run(() => db.completeWelcome(choice));
+      await this.reload();
+      this.welcome = false;
+      if (choice === 'tendiedex') {
+        this.tab = 'PLAN_TO_TRY';
+        this.showToast('Loaded ' + n + ' TendieDex spots');
+        void this.warmLogos();
+      }
+    } catch (e) {
+      this.showToast('Could not save your choice: ' + (e as Error).message);
+    } finally {
+      this.welcomeBusy = false;
+    }
+  }
+
+  /** Settings: add the TendieDex spots that are missing. */
+  async loadSeedSpots(): Promise<number> {
+    const n = await this.run(() => db.loadMissingSeedSpots());
+    await this.reload();
+    void this.warmLogos();
+    return n;
+  }
+
+  private async warmLogos() {
+    try { await cacheSeedLogos(); } catch { /* offline or storage error: logos fall back to the network */ }
   }
 
   async reload() {
@@ -103,9 +141,27 @@ class AppState {
     const n = await this.run(() => db.importBackupZip(bytes));
     for (const u of this.urls.values()) URL.revokeObjectURL(u);
     this.urls.clear();
+    this.welcome = false; // restoring a backup initializes the list
     this.imageVersion++;
     await this.reload();
+    void this.warmLogos();
     return n;
+  }
+
+  /** Object URL for a TendieDex seed logo: the IndexedDB copy when available, otherwise the bundled file. */
+  async seedLogoUrl(asset: string): Promise<string> {
+    const key = SEED_LOGO_PREFIX + asset;
+    const hit = this.urls.get(key);
+    if (hit) return hit;
+    try {
+      const blob = await seedLogoBlob(asset);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        this.urls.set(key, url);
+        return url;
+      }
+    } catch { /* fall through to the network URL */ }
+    return import.meta.env.BASE_URL + 'logos/' + asset;
   }
 
   /** Object URL for an image in IndexedDB (cached). */

@@ -15,7 +15,12 @@
       app.imageUrl(file).then((u) => { if (!cancelled) { src = u; failed = !u; } });
       return () => { cancelled = true; };
     }
-    src = asset ? import.meta.env.BASE_URL + 'logos/' + asset : null;
+    src = null;
+    if (asset) {
+      let cancelled = false;
+      app.seedLogoUrl(asset).then((u) => { if (!cancelled) src = u; });
+      return () => { cancelled = true; };
+    }
   });
   const letter = $derived(spot.name.trim().charAt(0).toUpperCase() || '?');
 </script>

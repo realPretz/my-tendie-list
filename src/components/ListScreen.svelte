@@ -78,12 +78,34 @@
   <p class="sorted">Sorted by {sortLabel}</p>
 
   {#if items.length === 0}
-    <p class="empty">
-      {#if !app.loaded}Loading...
-      {:else if app.query.trim() || app.category}No spots match your search.
-      {:else if app.tab === 'TRIED'}Nothing rated yet. Open a spot from Plan to Try and give it some stars!
-      {:else}No spots here yet. Tap Add spot to add one.{/if}
-    </p>
+    {#if !app.loaded}
+      <p class="empty">Loading...</p>
+    {:else if app.spots.length === 0}
+      <div class="empty-state" data-testid="empty-list">
+        <img src={import.meta.env.BASE_URL + 'icons/icon-192.png'} alt="" width="88" height="88" />
+        <h2>Your list is empty</h2>
+        <p>Add the restaurants, fast-food spots and frozen brands you try, rate their tenders, and snap a photo. You can also load the TendieDex spots from Settings.</p>
+        <button class="filled-btn inline" onclick={() => (showAdd = true)}><Icon name="add" size={20} />Add your first spot</button>
+      </div>
+    {:else if app.query.trim() || app.category}
+      <div class="empty-state small">
+        <h2>No spots match</h2>
+        <p>Try a different search or category.</p>
+        <button class="outlined-btn" onclick={() => { app.query = ''; app.category = null; }}>Clear filters</button>
+      </div>
+    {:else if app.tab === 'TRIED'}
+      <div class="empty-state small" data-testid="empty-tried">
+        <h2>Nothing rated yet</h2>
+        <p>Open a spot from Plan to Try and give it some stars. Your rated spots will be ranked here.</p>
+        <button class="outlined-btn" onclick={() => (app.tab = 'PLAN_TO_TRY')}>Go to Plan to Try</button>
+      </div>
+    {:else}
+      <div class="empty-state small">
+        <h2>Nothing here yet</h2>
+        <p>Every spot on your list has been tried. Add a new one to plan your next tendie run.</p>
+        <button class="outlined-btn" onclick={() => (showAdd = true)}><Icon name="add" size={20} />Add spot</button>
+      </div>
+    {/if}
   {:else}
     <ul class="rows">
       {#each items as item (item.spot.id)}
@@ -149,6 +171,12 @@
   .tabs button { flex: 1; border: 0; background: none; padding: 14px 4px 12px; color: var(--on-surface-variant); font-weight: 500; font-size: .875rem; border-bottom: 3px solid transparent; white-space: nowrap; }
   .tabs button.active { color: var(--primary); border-bottom-color: var(--primary); }
   .sorted { font-size: .7rem; color: var(--on-surface-variant); margin: 4px 16px; }
+  .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 32px; color: var(--on-surface-variant); }
+  .empty-state img { border-radius: 20px; opacity: .9; margin-bottom: 4px; }
+  .empty-state h2 { margin: 0; font-size: 1.25rem; color: var(--on-surface); }
+  .empty-state p { margin: 0; line-height: 1.5; max-width: 320px; }
+  .empty-state button { margin-top: 8px; }
+  .filled-btn.inline { width: auto; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; }
   .empty { text-align: center; padding: 48px 32px; color: var(--on-surface-variant); }
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows li + li .row { border-top: 1px solid var(--outline-variant); }

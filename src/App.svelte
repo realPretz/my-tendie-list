@@ -4,6 +4,7 @@
   import ListScreen from './components/ListScreen.svelte';
   import DetailScreen from './components/DetailScreen.svelte';
   import SettingsScreen from './components/SettingsScreen.svelte';
+  import WelcomeScreen from './components/WelcomeScreen.svelte';
   import { registerSW } from 'virtual:pwa-register';
 
   type Route = { name: 'list' } | { name: 'detail'; id: number } | { name: 'settings' };
@@ -39,7 +40,11 @@
   });
 </script>
 
-{#if route.name === 'detail'}
+{#if !app.loaded}
+  <div class="boot" aria-busy="true"></div>
+{:else if app.welcome}
+  <WelcomeScreen />
+{:else if route.name === 'detail'}
   {#key route.id}<DetailScreen id={route.id} />{/key}
 {:else if route.name === 'settings'}
   <SettingsScreen />
@@ -53,6 +58,6 @@
     <button class="text-btn inverse" onclick={() => updateSW?.(true)}>Update</button>
     <button class="text-btn inverse" onclick={() => (needRefresh = false)}>Later</button>
   </div>
-{:else if app.toast}
+{:else if app.toast && !app.welcome}
   <div class="snackbar" role="status">{app.toast}</div>
 {/if}
