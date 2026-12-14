@@ -1,0 +1,247 @@
+[
+ {
+  "name": "Just Bare Lightly Breaded Chicken Breast Bites",
+  "category": "FROZEN",
+  "logo": "justbare-32.png"
+ },
+ {
+  "name": "Kirkwood Honey Battered Chicken Breast Tenders",
+  "category": "FROZEN",
+  "logo": "aldi-32.png"
+ },
+ {
+  "name": "Tyson Honey Battered Chicken Breast Tenders",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Kirkwood Popcorn Chicken",
+  "category": "FROZEN",
+  "logo": "aldi-32.png"
+ },
+ {
+  "name": "Kirkwood Chicken Fries",
+  "category": "FROZEN",
+  "logo": "aldi-32.png"
+ },
+ {
+  "name": "Any'tizers Chicken Fries",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Any'tizers Chicken Bites",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Tyson Dino Fun Nuggets",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Tyson Crispy Chicken Strips",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Tyson Chicken Nuggets",
+  "category": "FROZEN",
+  "logo": "tyson-32.png"
+ },
+ {
+  "name": "Kirkland Signature Lightly Breaded Chicken Breast Chunks",
+  "category": "FROZEN",
+  "logo": "kirkland-32.png"
+ },
+ {
+  "name": "Member's Mark Southern Style Chicken Bites",
+  "category": "FROZEN",
+  "logo": "membersmark-32.png"
+ },
+ {
+  "name": "Chick-fil-A",
+  "category": "FAST_FOOD",
+  "logo": "chick-fil-a.png"
+ },
+ {
+  "name": "Culvers",
+  "category": "FAST_FOOD",
+  "logo": "culvers-32.png"
+ },
+ {
+  "name": "Raising Canes",
+  "category": "FAST_FOOD",
+  "logo": "raising-canes-32.png"
+ },
+ {
+  "name": "Gus's",
+  "category": "FAST_FOOD",
+  "logo": "gus-32.png"
+ },
+ {
+  "name": "Lee's",
+  "category": "FAST_FOOD",
+  "logo": "lees-32.png"
+ },
+ {
+  "name": "Freddy's",
+  "category": "FAST_FOOD",
+  "logo": "freddys-32.png"
+ },
+ {
+  "name": "Shake Shack",
+  "category": "FAST_FOOD",
+  "logo": "shakeshack.png"
+ },
+ {
+  "name": "Church's",
+  "category": "FAST_FOOD",
+  "logo": "churchs-32.png"
+ },
+ {
+  "name": "Steak n' Shake",
+  "category": "FAST_FOOD",
+  "logo": "steaknshake-32.png"
+ },
+ {
+  "name": "Wendy's",
+  "category": "FAST_FOOD",
+  "logo": "wendys-32.png"
+ },
+ {
+  "name": "Dairy Queen",
+  "category": "FAST_FOOD",
+  "logo": "dq-32.png"
+ },
+ {
+  "name": "Taco Bell",
+  "category": "FAST_FOOD",
+  "logo": "taco-32.png"
+ },
+ {
+  "name": "Jack in the Box",
+  "category": "FAST_FOOD",
+  "logo": "jitb.png"
+ },
+ {
+  "name": "Burger King",
+  "category": "FAST_FOOD",
+  "logo": "burgerking.png"
+ },
+ {
+  "name": "McDonald's",
+  "category": "FAST_FOOD",
+  "logo": "mcdonalds.png"
+ },
+ {
+  "name": "Sonic",
+  "category": "FAST_FOOD",
+  "logo": "sonic-32.png"
+ },
+ {
+  "name": "Texas Roadhouse",
+  "category": "SIT_DOWN",
+  "logo": "texrh-32.png"
+ },
+ {
+  "name": "Meddy's",
+  "category": "SIT_DOWN",
+  "logo": "meddys.png"
+ },
+ {
+  "name": "Red Robin",
+  "category": "SIT_DOWN",
+  "logo": "redrobin-32.png"
+ },
+ {
+  "name": "Twisted Biscuit",
+  "category": "SIT_DOWN",
+  "logo": "tb.png"
+ },
+ {
+  "name": "Lotawata Creek",
+  "category": "SIT_DOWN",
+  "logo": "lwc.png"
+ },
+ {
+  "name": "Purina STL Cafeteria",
+  "category": "SIT_DOWN",
+  "logo": "purina-32.png"
+ },
+ {
+  "name": "Sugarfire",
+  "category": "SIT_DOWN",
+  "logo": "sugarfire.png"
+ },
+ {
+  "name": "Llywelyn's Pub",
+  "category": "SIT_DOWN",
+  "logo": "llywelyns.png"
+ },
+ {
+  "name": "Portillos",
+  "category": "SIT_DOWN",
+  "logo": "portillos.png"
+ },
+ {
+  "name": "Applebee's",
+  "category": "SIT_DOWN",
+  "logo": "applebees-32.png"
+ },
+ {
+  "name": "Bandana's BBQ",
+  "category": "SIT_DOWN",
+  "logo": "bandanas-32.png"
+ },
+ {
+  "name": "Mercy N. Cafeteria",
+  "category": "SIT_DOWN",
+  "logo": "mercy.png"
+ },
+ {
+  "name": "Hard Rock Cafe",
+  "category": "SIT_DOWN",
+  "logo": "hrc.png"
+ },
+ {
+  "name": "LongHorn Steakhouse",
+  "category": "SIT_DOWN",
+  "logo": "longhorn-32.png"
+ },
+ {
+  "name": "Red Lobster",
+  "category": "SIT_DOWN",
+  "logo": "redlobster.png"
+ },
+ {
+  "name": "Red Bar - Hyatt O'Hare",
+  "category": "SIT_DOWN",
+  "logo": "redbar.png"
+ },
+ {
+  "name": "IKEA (Dining)",
+  "category": "SIT_DOWN",
+  "logo": "ikea.png"
+ },
+ {
+  "name": "Sushi-Ai (Japanese Restaurant)",
+  "category": "SIT_DOWN",
+  "logo": "sushiai-32.png"
+ },
+ {
+  "name": "Kyoto (Japanese Steakhouse)",
+  "category": "SIT_DOWN",
+  "logo": "kyoto-32.png"
+ },
+ {
+  "name": "Wings and Rings",
+  "category": "SIT_DOWN",
+  "logo": "wnr.png"
+ },
+ {
+  "name": "Denny's",
+  "category": "SIT_DOWN",
+  "logo": "dennys-32.png"
+ }
+]
