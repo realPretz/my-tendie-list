@@ -5,7 +5,7 @@ import * as db from '../src/lib/db';
 
 // Sets up a list the way the previous version did on first run (auto-seeded).
 async function initLegacy() {
-  await db.completeWelcome('tendiedex');
+  await db.completeWelcome('starter');
 }
 import { blankSpot, type Photo, type Spot } from '../src/lib/types';
 import { zipSync, strToU8 } from 'fflate';
@@ -78,7 +78,7 @@ describe('IndexedDB backup round-trip', () => {
     await db.wipeAll();
   });
 
-  it('seeds the 49 TendieDex spots once, all unrated', async () => {
+  it('seeds the 49 starter spots once, all unrated', async () => {
     await initLegacy();
     await initLegacy();
     const spots = await db.allSpots();

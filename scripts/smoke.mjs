@@ -1,5 +1,5 @@
 // Headless smoke test: node scripts/smoke.mjs <url>   (needs Chrome/Chromium; set CHROME_PATH if not /usr/bin/google-chrome)
-// Uses fresh browser profiles: one that picks "Start with an empty list", one that picks "Load 49 TendieDex spots".
+// Uses fresh browser profiles: one that picks "Start with an empty list", one that picks "Load 49 starter spots".
 import { chromium } from 'playwright-core';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -19,6 +19,23 @@ async function freshPage() {
   page.on('request', (r) => { if (new URL(r.url()).pathname.includes('/logos/')) logoRequests.push(r.url()); });
   return { ctx, page, logoRequests };
 }
+
+// Fails if any rendered text, accessible name, attribute text or manifest mentions the old source name.
+const mentions = [];
+async function checkNoMention(page, label) {
+  const re = /tendie\s*dex/i;
+  const found = await page.evaluate(() => {
+    const parts = [document.title, document.body.innerText];
+    for (const el of document.querySelectorAll('*')) for (const a of el.attributes) parts.push(a.value);
+    for (const m of document.querySelectorAll('meta')) parts.push(m.content);
+    return parts.join('\n');
+  });
+  if (re.test(found)) mentions.push(label + ' (page)');
+  const man = await page.evaluate(async () => { const l = document.querySelector('link[rel=manifest]'); return l ? (await fetch(l.href)).text() : ''; });
+  if (re.test(man)) mentions.push(label + ' (manifest)');
+  step('no mention of the old source name on: ' + label);
+}
+
 const welcome = (page) => page.getByTestId('welcome');
 
 // ---------- Profile A: decline the preload ----------
@@ -28,6 +45,7 @@ const welcome = (page) => page.getByTestId('welcome');
   await welcome(page).waitFor();
   await page.screenshot({ path: shots + '/welcome.png' });
   step('fresh profile: welcome prompt shown');
+  await checkNoMention(page, 'welcome screen');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.waitForTimeout(1500); // let the service worker finish installing
   await page.reload({ waitUntil: 'networkidle' });
@@ -39,17 +57,19 @@ const welcome = (page) => page.getByTestId('welcome');
   await page.getByRole('tab', { name: /All \(0\)/ }).waitFor();
   await page.screenshot({ path: shots + '/empty.png' });
   step('"Start with an empty list" -> friendly empty state');
+  await checkNoMention(page, 'empty list');
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByTestId('empty-list').waitFor();
   assert((await welcome(page).count()) === 0, 'prompt not shown again after choosing empty');
   step('choice remembered: no prompt after reload');
 
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Load TendieDex spots' }).click();
-  await page.getByText('Added 49 TendieDex spots').waitFor();
-  await page.getByRole('button', { name: 'Load TendieDex spots' }).click();
-  await page.getByText('All 49 TendieDex spots are already on your list').waitFor();
-  step('Settings "Load TendieDex spots": added 49, second tap added none');
+  await page.getByRole('button', { name: 'Load starter spots' }).click();
+  await page.getByText('Added 49 starter spots').waitFor();
+  await page.getByRole('button', { name: 'Load starter spots' }).click();
+  await page.getByText('All 49 starter spots are already on your list').waitFor();
+  step('Settings "Load starter spots": added 49, second tap added none');
+  await checkNoMention(page, 'settings after loading starter spots');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('tab', { name: /Plan to Try \(49\)/ }).waitFor();
 
@@ -68,7 +88,7 @@ const welcome = (page) => page.getByTestId('welcome');
   const before = logoRequests.length;
   await page.getByTestId('welcome-seed').click();
   await page.getByRole('tab', { name: /Plan to Try \(49\)/ }).waitFor();
-  step('"Load 49 TendieDex spots" -> 49 spots in Plan to Try (logo requests before choosing: ' + before + ', after: ' + logoRequests.length + ')');
+  step('"Load 49 starter spots" -> 49 spots in Plan to Try (logo requests before choosing: ' + before + ', after: ' + logoRequests.length + ')');
   assert(before === 0, 'no seed logos downloaded before choosing to load them');
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByRole('tab', { name: /Plan to Try \(49\)/ }).waitFor();
@@ -93,6 +113,7 @@ const welcome = (page) => page.getByTestId('welcome');
   await page.locator('input[type=file][multiple]').setInputFiles({ name: 'tendie.png', mimeType: 'image/png', buffer: readFileSync(new URL('../public/icons/icon-512.png', import.meta.url)) });
   await page.locator('.thumb img').first().waitFor({ timeout: 10000 });
   step('photo added to the strip');
+  await checkNoMention(page, 'spot page');
   await page.screenshot({ path: shots + '/detail.png', fullPage: true });
 
   await page.reload({ waitUntil: 'networkidle' });
@@ -105,11 +126,12 @@ const welcome = (page) => page.getByTestId('welcome');
   await page.getByRole('tab', { name: /Tried \(1\)/ }).click();
   assert((await page.locator('.rank').first().innerText()) === '#1', 'ranked #1');
   step('spot shows in Tried as #1');
+  await checkNoMention(page, 'list with a rated spot');
 
   // Settings load must not disturb the rating
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Load TendieDex spots' }).click();
-  await page.getByText('All 49 TendieDex spots are already on your list').waitFor();
+  await page.getByRole('button', { name: 'Load starter spots' }).click();
+  await page.getByText('All 49 starter spots are already on your list').waitFor();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup (.zip)' }).click()]);
   const path = shots + '/' + dl.suggestedFilename();
   await dl.saveAs(path);
@@ -129,8 +151,8 @@ const welcome = (page) => page.getByTestId('welcome');
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('tab', { name: /Plan to Try \(47\)/ }).waitFor();
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('button', { name: 'Load TendieDex spots' }).click();
-  await page.getByText('Added 1 TendieDex spot', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Load starter spots' }).click();
+  await page.getByText('Added 1 starter spot', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('tab', { name: /Tried \(1\)/ }).waitFor();
   step('deleted a seed spot, Settings re-added exactly 1, rating kept');
@@ -201,5 +223,6 @@ const welcome = (page) => page.getByTestId('welcome');
 }
 
 assert(errors.length === 0, 'no page errors: ' + errors.join('; '));
+assert(mentions.length === 0, 'old source name found on: ' + mentions.join(', '));
 await browser.close();
 console.log('SMOKE OK');

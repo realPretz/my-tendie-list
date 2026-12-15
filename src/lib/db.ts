@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { NewPhoto, NewSpot, Photo, Spot, StoredSpot } from './types';
 import { buildZip, encodeBackup, LOGOS, PHOTOS, planImport, readZip } from './backupCodec';
-import { SEED, missingSeedEntries, nameKey, seedSpot } from './seed';
+import { SEED, missingSeedEntries, nameKey, normalizeSeedId, seedSpot } from './seed';
 
 export interface StoredImage { name: string; kind: 'logo' | 'photo'; blob: Blob }
 
@@ -40,10 +40,27 @@ export async function closeDb() {
  */
 const INITIALIZED = 'initialized_v1';
 const LEGACY_SEEDED = 'seeded_v1';
-/** 'tendiedex' | 'empty' | 'backup' | 'existing': what initialized the list. */
+/** 'starter' | 'empty' | 'backup' | 'existing': what initialized the list ('tendiedex' is the older name for 'starter'). */
 const INIT_CHOICE = 'init_choice';
 
-export type InitChoice = 'tendiedex' | 'empty';
+export type InitChoice = 'starter' | 'empty';
+
+/**
+ * One-time, idempotent clean-up of older data: seed IDs stored as "tendiedex:<slug>" become
+ * "starter:<slug>", and a stored first-visit choice of "tendiedex" becomes "starter".
+ * Matching also accepts the old prefix, so nothing breaks if this has not run yet.
+ */
+export async function migrateSeedIds(): Promise<void> {
+  const d = await db();
+  const tx = d.transaction(['spots', 'meta'], 'readwrite');
+  const store = tx.objectStore('spots');
+  for (const s of (await store.getAll()) as StoredSpot[]) {
+    if (s.seedId && normalizeSeedId(s.seedId) !== s.seedId) await store.put({ ...s, seedId: normalizeSeedId(s.seedId) } as Spot);
+  }
+  const meta = tx.objectStore('meta');
+  if ((await meta.get(INIT_CHOICE)) === 'tendiedex') await meta.put('starter', INIT_CHOICE);
+  await tx.done;
+}
 
 export function seedSpots(now = Date.now()): NewSpot[] {
   return SEED.map((e, i) => seedSpot(e, now + i));
@@ -73,7 +90,7 @@ export async function needsWelcome(): Promise<boolean> {
 
 /**
  * Records the first-visit choice. Only acts while the list is uninitialized and empty,
- * so it can never overwrite data. Returns the number of TendieDex spots loaded.
+ * so it can never overwrite data. Returns the number of starter spots loaded.
  */
 export async function completeWelcome(choice: InitChoice, now = Date.now()): Promise<number> {
   const d = await db();
@@ -82,7 +99,7 @@ export async function completeWelcome(choice: InitChoice, now = Date.now()): Pro
   let added = 0;
   const fresh = !(await meta.get(INITIALIZED)) && !(await meta.get(LEGACY_SEEDED)) && (await tx.objectStore('spots').count()) === 0;
   if (fresh) {
-    if (choice === 'tendiedex') {
+    if (choice === 'starter') {
       for (const s of seedSpots(now)) { await tx.objectStore('spots').add(s as Spot); added++; }
     }
     await meta.put(true, INITIALIZED);
@@ -97,7 +114,7 @@ export async function initChoice(): Promise<string | undefined> {
 }
 
 /**
- * Adds the TendieDex seed spots that are not in the list yet (matched by seed ID, then by
+ * Adds the starter spots that are not in the list yet (matched by seed ID, then by
  * case-insensitive name). Existing spots, ratings and photos are never changed. Returns how many were added.
  */
 export async function loadMissingSeedSpots(now = Date.now()): Promise<number> {
@@ -204,8 +221,8 @@ function mimeFor(name: string): string {
 export async function importBackupZip(bytes: Uint8Array): Promise<number> {
   const { file, images } = readZip(bytes);
   const { spots, photos } = planImport(file, images);
-  // seedId is not stored in backups: recover it for seed spots whose name still matches a TendieDex spot,
-  // so "Load TendieDex spots" can recognize them by seed ID even if they are renamed later.
+  // seedId is not stored in backups: recover it for seed spots whose name still matches a starter spot,
+  // so "Load starter spots" can recognize them by seed ID even if they are renamed later.
   const seedIdByName = new Map(SEED.map((e) => [nameKey(e.name), e.id]));
   const tagged: StoredSpot[] = spots.map((s) => {
     const id = s.seeded ? seedIdByName.get(nameKey(s.name)) : undefined;

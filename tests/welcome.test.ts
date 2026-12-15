@@ -19,15 +19,15 @@ describe('first-visit welcome', () => {
     expect(await db.needsWelcome()).toBe(true);
   });
 
-  it('"Load 49 TendieDex spots" loads them unrated with seed IDs, and never asks again', async () => {
-    expect(await db.completeWelcome('tendiedex')).toBe(49);
+  it('"Load 49 starter spots" loads them unrated with seed IDs, and never asks again', async () => {
+    expect(await db.completeWelcome('starter')).toBe(49);
     const spots = (await db.allSpots()) as StoredSpot[];
     expect(spots).toHaveLength(49);
     expect(spots.every((s) => s.status === 'PLAN_TO_TRY' && s.flavor == null && s.seeded && !!s.logoAsset)).toBe(true);
     expect(new Set(spots.map((s) => s.seedId)).size).toBe(49);
     expect(spots.map((s) => s.seedId).sort()).toEqual(SEED.map((e) => e.id).sort());
     expect(await db.needsWelcome()).toBe(false);
-    expect(await db.initChoice()).toBe('tendiedex');
+    expect(await db.initChoice()).toBe('starter');
     // a second answer is ignored
     expect(await db.completeWelcome('empty')).toBe(0);
     expect(await db.allSpots()).toHaveLength(49);
@@ -50,7 +50,7 @@ describe('first-visit welcome', () => {
     expect(await db.needsWelcome()).toBe(false);
     expect(names(await db.allSpots())).toEqual(['My Spot']);
     // the prompt cannot overwrite the restored data
-    await db.completeWelcome('tendiedex');
+    await db.completeWelcome('starter');
     expect(names(await db.allSpots())).toEqual(['My Spot']);
   });
 
@@ -71,7 +71,7 @@ describe('first-visit welcome', () => {
   });
 });
 
-describe('Settings: Load TendieDex spots', () => {
+describe('Settings: Load starter spots', () => {
   it('fills an empty list and adds nothing the second time', async () => {
     await db.completeWelcome('empty');
     expect(await db.loadMissingSeedSpots()).toBe(49);
@@ -80,7 +80,7 @@ describe('Settings: Load TendieDex spots', () => {
   });
 
   it('adds only missing spots and never touches existing ratings or photos', async () => {
-    await db.completeWelcome('tendiedex');
+    await db.completeWelcome('starter');
     const all = await db.allSpots();
     const keep = all[0], renamed = all[1];
     // rate one, rename another seeded spot, delete three

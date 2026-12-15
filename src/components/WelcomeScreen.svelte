@@ -11,15 +11,15 @@
       Keep your own ranked list of chicken tenders, like MyAnimeList but for tendies. Rate each spot on
       <b>Flavor</b>, <b>Texture</b>, <b>Visual Appeal</b> and <b>Value</b>, add photos, and see your favorites at the top.
     </p>
-    <p class="sub">Would you like to start with the {SEED_COUNT} spots and restaurant logos from TendieDex?</p>
+    <p class="sub">Would you like to start with the {SEED_COUNT} starter spots and restaurant logos?</p>
 
-    <button class="choice primary" disabled={app.welcomeBusy} onclick={() => app.chooseWelcome('tendiedex')} data-testid="welcome-seed">
-      <b>Load {SEED_COUNT} TendieDex spots</b>
+    <button class="choice primary" disabled={app.welcomeBusy} onclick={() => app.chooseWelcome('starter')} data-testid="welcome-seed">
+      <b>Load {SEED_COUNT} starter spots</b>
       <small>Frozen, fast food and sit-down spots with their logos, all unrated in Plan to Try.</small>
     </button>
     <button class="choice" disabled={app.welcomeBusy} onclick={() => app.chooseWelcome('empty')} data-testid="welcome-empty">
       <b>Start with an empty list</b>
-      <small>Add only the places you want. You can load the TendieDex spots later from Settings.</small>
+      <small>Add only the places you want. You can load the starter spots later from Settings.</small>
     </button>
 
     <p class="foot">Everything stays on this device. You can change your mind later in Settings.</p>

@@ -26,8 +26,16 @@ type Existing = Pick<Spot, 'name'> & { seedId?: string; seeded?: boolean };
  * name ignoring case, e.g. spots imported from an Android backup or renamed seed spots.
  */
 export function missingSeedEntries(existing: Existing[], seed: SeedEntry[] = SEED): SeedEntry[] {
-  const ids = new Set(existing.map((s) => s.seedId).filter((x): x is string => !!x));
+  const ids = new Set(existing.map((s) => s.seedId).filter((x): x is string => !!x).map(normalizeSeedId));
   const names = new Set(existing.map((s) => nameKey(s.name)));
   return seed.filter((e) => !ids.has(e.id) && !names.has(nameKey(e.name)));
 }
 
+
+const LEGACY_SEED_PREFIX = 'tendiedex:';
+const SEED_PREFIX = 'starter:';
+
+/** Seed IDs used to start with "tendiedex:". Treat the old and new prefixes as the same ID. */
+export function normalizeSeedId(id: string): string {
+  return id.startsWith(LEGACY_SEED_PREFIX) ? SEED_PREFIX + id.slice(LEGACY_SEED_PREFIX.length) : id;
+}

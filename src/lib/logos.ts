@@ -2,7 +2,7 @@ import { allSpots, getImage, putImage } from './db';
 import type { StoredImage } from './db';
 
 /**
- * Seed (TendieDex) logos are not precached by the service worker, so people who decline the preload
+ * Starter-spot logos are not precached by the service worker, so people who decline the preload
  * never download them. Instead, when a spot that uses a seed logo is in the list, its logo file is
  * copied into IndexedDB. That keeps it available offline even if the browser evicts the HTTP/Cache
  * Storage copy, and it sits next to the user's own data.

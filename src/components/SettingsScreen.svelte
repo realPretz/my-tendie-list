@@ -53,8 +53,8 @@
 
   const loadSeed = () => run(async () => {
     const n = await app.loadSeedSpots();
-    if (n === 0) return 'All ' + SEED_COUNT + ' TendieDex spots are already on your list';
-    return 'Added ' + n + ' TendieDex spot' + (n === 1 ? '' : 's');
+    if (n === 0) return 'All ' + SEED_COUNT + ' starter spots are already on your list';
+    return 'Added ' + n + ' starter spot' + (n === 1 ? '' : 's');
   });
 
   const exportZip = () => run(async () => {
@@ -95,10 +95,10 @@
   <button class="outlined-btn wide" disabled={busy} onclick={() => importInput.click()}>Import backup (.zip)</button>
   <input bind:this={importInput} type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden onchange={onPick} />
   <hr />
-  <h2>TendieDex spots</h2>
-  <p>Add any of the {SEED_COUNT} TendieDex starter spots (with their logos) that aren't on your list yet.
+  <h2>Starter spots</h2>
+  <p>Add any of the {SEED_COUNT} starter spots (with their logos) that aren't on your list yet.
     Spots already on your list, including their ratings and photos, are left exactly as they are.</p>
-  <button class="outlined-btn wide" disabled={busy} onclick={loadSeed}>Load TendieDex spots</button>
+  <button class="outlined-btn wide" disabled={busy} onclick={loadSeed}>Load starter spots</button>
   <hr />
   <h2>Spreadsheet</h2>
   <p>Export every spot with its scores, price, pros and cons as a CSV that opens in Excel.</p>
@@ -113,8 +113,7 @@
   <div class="card about">
     <h2>About</h2>
     <p>My Tendie List {version} (web)</p>
-    <p class="small">Starter spots and logos come from <a href="https://github.com/PhoenixSheppy/TendieDex" target="_blank" rel="noopener">TendieDex by PhoenixSheppy</a>.
-      They start unrated in Plan to Try so every score is your own.</p>
+    <p class="small">Starter spots start unrated in Plan to Try, so every score is your own.</p>
   </div>
 </main>
 
@@ -136,5 +135,4 @@
   hr { border: 0; border-top: 1px solid var(--outline-variant); width: 100%; margin: 4px 0; }
   .about { padding: 16px; display: flex; flex-direction: column; gap: 4px; background: var(--surface-container-high); }
   .small { font-size: .8rem; color: var(--on-surface-variant); }
-  a { color: var(--primary); }
 </style>

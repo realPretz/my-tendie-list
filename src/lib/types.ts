@@ -45,7 +45,7 @@ export interface Spot {
   price: string;
   pros: string[];
   cons: string[];
-  /** File name of a bundled TendieDex logo in /logos. */
+  /** File name of a bundled starter-spot logo in /logos. */
   logoAsset: string | null;
   /** Name of a user logo stored in the images store; overrides logoAsset. */
   logoFile: string | null;
@@ -74,5 +74,5 @@ export function blankSpot(name: string, category: Category, now = Date.now()): N
   };
 }
 
-/** A spot as stored. `seedId` is web-only: set on spots loaded from the TendieDex seed. */
+/** A spot as stored. `seedId` is web-only: set on spots loaded from the starter list. */
 export type StoredSpot = Spot & { seedId?: string };

@@ -1,294 +1,294 @@
 [
  {
-  "id": "tendiedex:just-bare-lightly-breaded-chicken-breast-bites",
+  "id": "starter:just-bare-lightly-breaded-chicken-breast-bites",
   "name": "Just Bare Lightly Breaded Chicken Breast Bites",
   "category": "FROZEN",
   "logo": "justbare-32.png"
  },
  {
-  "id": "tendiedex:kirkwood-honey-battered-chicken-breast-tenders",
+  "id": "starter:kirkwood-honey-battered-chicken-breast-tenders",
   "name": "Kirkwood Honey Battered Chicken Breast Tenders",
   "category": "FROZEN",
   "logo": "aldi-32.png"
  },
  {
-  "id": "tendiedex:tyson-honey-battered-chicken-breast-tenders",
+  "id": "starter:tyson-honey-battered-chicken-breast-tenders",
   "name": "Tyson Honey Battered Chicken Breast Tenders",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:kirkwood-popcorn-chicken",
+  "id": "starter:kirkwood-popcorn-chicken",
   "name": "Kirkwood Popcorn Chicken",
   "category": "FROZEN",
   "logo": "aldi-32.png"
  },
  {
-  "id": "tendiedex:kirkwood-chicken-fries",
+  "id": "starter:kirkwood-chicken-fries",
   "name": "Kirkwood Chicken Fries",
   "category": "FROZEN",
   "logo": "aldi-32.png"
  },
  {
-  "id": "tendiedex:anytizers-chicken-fries",
+  "id": "starter:anytizers-chicken-fries",
   "name": "Any'tizers Chicken Fries",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:anytizers-chicken-bites",
+  "id": "starter:anytizers-chicken-bites",
   "name": "Any'tizers Chicken Bites",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:tyson-dino-fun-nuggets",
+  "id": "starter:tyson-dino-fun-nuggets",
   "name": "Tyson Dino Fun Nuggets",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:tyson-crispy-chicken-strips",
+  "id": "starter:tyson-crispy-chicken-strips",
   "name": "Tyson Crispy Chicken Strips",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:tyson-chicken-nuggets",
+  "id": "starter:tyson-chicken-nuggets",
   "name": "Tyson Chicken Nuggets",
   "category": "FROZEN",
   "logo": "tyson-32.png"
  },
  {
-  "id": "tendiedex:kirkland-signature-lightly-breaded-chicken-breast-chunks",
+  "id": "starter:kirkland-signature-lightly-breaded-chicken-breast-chunks",
   "name": "Kirkland Signature Lightly Breaded Chicken Breast Chunks",
   "category": "FROZEN",
   "logo": "kirkland-32.png"
  },
  {
-  "id": "tendiedex:members-mark-southern-style-chicken-bites",
+  "id": "starter:members-mark-southern-style-chicken-bites",
   "name": "Member's Mark Southern Style Chicken Bites",
   "category": "FROZEN",
   "logo": "membersmark-32.png"
  },
  {
-  "id": "tendiedex:chick-fil-a",
+  "id": "starter:chick-fil-a",
   "name": "Chick-fil-A",
   "category": "FAST_FOOD",
   "logo": "chick-fil-a.png"
  },
  {
-  "id": "tendiedex:culvers",
+  "id": "starter:culvers",
   "name": "Culvers",
   "category": "FAST_FOOD",
   "logo": "culvers-32.png"
  },
  {
-  "id": "tendiedex:raising-canes",
+  "id": "starter:raising-canes",
   "name": "Raising Canes",
   "category": "FAST_FOOD",
   "logo": "raising-canes-32.png"
  },
  {
-  "id": "tendiedex:guss",
+  "id": "starter:guss",
   "name": "Gus's",
   "category": "FAST_FOOD",
   "logo": "gus-32.png"
  },
  {
-  "id": "tendiedex:lees",
+  "id": "starter:lees",
   "name": "Lee's",
   "category": "FAST_FOOD",
   "logo": "lees-32.png"
  },
  {
-  "id": "tendiedex:freddys",
+  "id": "starter:freddys",
   "name": "Freddy's",
   "category": "FAST_FOOD",
   "logo": "freddys-32.png"
  },
  {
-  "id": "tendiedex:shake-shack",
+  "id": "starter:shake-shack",
   "name": "Shake Shack",
   "category": "FAST_FOOD",
   "logo": "shakeshack.png"
  },
  {
-  "id": "tendiedex:churchs",
+  "id": "starter:churchs",
   "name": "Church's",
   "category": "FAST_FOOD",
   "logo": "churchs-32.png"
  },
  {
-  "id": "tendiedex:steak-n-shake",
+  "id": "starter:steak-n-shake",
   "name": "Steak n' Shake",
   "category": "FAST_FOOD",
   "logo": "steaknshake-32.png"
  },
  {
-  "id": "tendiedex:wendys",
+  "id": "starter:wendys",
   "name": "Wendy's",
   "category": "FAST_FOOD",
   "logo": "wendys-32.png"
  },
  {
-  "id": "tendiedex:dairy-queen",
+  "id": "starter:dairy-queen",
   "name": "Dairy Queen",
   "category": "FAST_FOOD",
   "logo": "dq-32.png"
  },
  {
-  "id": "tendiedex:taco-bell",
+  "id": "starter:taco-bell",
   "name": "Taco Bell",
   "category": "FAST_FOOD",
   "logo": "taco-32.png"
  },
  {
-  "id": "tendiedex:jack-in-the-box",
+  "id": "starter:jack-in-the-box",
   "name": "Jack in the Box",
   "category": "FAST_FOOD",
   "logo": "jitb.png"
  },
  {
-  "id": "tendiedex:burger-king",
+  "id": "starter:burger-king",
   "name": "Burger King",
   "category": "FAST_FOOD",
   "logo": "burgerking.png"
  },
  {
-  "id": "tendiedex:mcdonalds",
+  "id": "starter:mcdonalds",
   "name": "McDonald's",
   "category": "FAST_FOOD",
   "logo": "mcdonalds.png"
  },
  {
-  "id": "tendiedex:sonic",
+  "id": "starter:sonic",
   "name": "Sonic",
   "category": "FAST_FOOD",
   "logo": "sonic-32.png"
  },
  {
-  "id": "tendiedex:texas-roadhouse",
+  "id": "starter:texas-roadhouse",
   "name": "Texas Roadhouse",
   "category": "SIT_DOWN",
   "logo": "texrh-32.png"
  },
  {
-  "id": "tendiedex:meddys",
+  "id": "starter:meddys",
   "name": "Meddy's",
   "category": "SIT_DOWN",
   "logo": "meddys.png"
  },
  {
-  "id": "tendiedex:red-robin",
+  "id": "starter:red-robin",
   "name": "Red Robin",
   "category": "SIT_DOWN",
   "logo": "redrobin-32.png"
  },
  {
-  "id": "tendiedex:twisted-biscuit",
+  "id": "starter:twisted-biscuit",
   "name": "Twisted Biscuit",
   "category": "SIT_DOWN",
   "logo": "tb.png"
  },
  {
-  "id": "tendiedex:lotawata-creek",
+  "id": "starter:lotawata-creek",
   "name": "Lotawata Creek",
   "category": "SIT_DOWN",
   "logo": "lwc.png"
  },
  {
-  "id": "tendiedex:purina-stl-cafeteria",
+  "id": "starter:purina-stl-cafeteria",
   "name": "Purina STL Cafeteria",
   "category": "SIT_DOWN",
   "logo": "purina-32.png"
  },
  {
-  "id": "tendiedex:sugarfire",
+  "id": "starter:sugarfire",
   "name": "Sugarfire",
   "category": "SIT_DOWN",
   "logo": "sugarfire.png"
  },
  {
-  "id": "tendiedex:llywelyns-pub",
+  "id": "starter:llywelyns-pub",
   "name": "Llywelyn's Pub",
   "category": "SIT_DOWN",
   "logo": "llywelyns.png"
  },
  {
-  "id": "tendiedex:portillos",
+  "id": "starter:portillos",
   "name": "Portillos",
   "category": "SIT_DOWN",
   "logo": "portillos.png"
  },
  {
-  "id": "tendiedex:applebees",
+  "id": "starter:applebees",
   "name": "Applebee's",
   "category": "SIT_DOWN",
   "logo": "applebees-32.png"
  },
  {
-  "id": "tendiedex:bandanas-bbq",
+  "id": "starter:bandanas-bbq",
   "name": "Bandana's BBQ",
   "category": "SIT_DOWN",
   "logo": "bandanas-32.png"
  },
  {
-  "id": "tendiedex:mercy-n-cafeteria",
+  "id": "starter:mercy-n-cafeteria",
   "name": "Mercy N. Cafeteria",
   "category": "SIT_DOWN",
   "logo": "mercy.png"
  },
  {
-  "id": "tendiedex:hard-rock-cafe",
+  "id": "starter:hard-rock-cafe",
   "name": "Hard Rock Cafe",
   "category": "SIT_DOWN",
   "logo": "hrc.png"
  },
  {
-  "id": "tendiedex:longhorn-steakhouse",
+  "id": "starter:longhorn-steakhouse",
   "name": "LongHorn Steakhouse",
   "category": "SIT_DOWN",
   "logo": "longhorn-32.png"
  },
  {
-  "id": "tendiedex:red-lobster",
+  "id": "starter:red-lobster",
   "name": "Red Lobster",
   "category": "SIT_DOWN",
   "logo": "redlobster.png"
  },
  {
-  "id": "tendiedex:red-bar-hyatt-ohare",
+  "id": "starter:red-bar-hyatt-ohare",
   "name": "Red Bar - Hyatt O'Hare",
   "category": "SIT_DOWN",
   "logo": "redbar.png"
  },
  {
-  "id": "tendiedex:ikea-dining",
+  "id": "starter:ikea-dining",
   "name": "IKEA (Dining)",
   "category": "SIT_DOWN",
   "logo": "ikea.png"
  },
  {
-  "id": "tendiedex:sushi-ai-japanese-restaurant",
+  "id": "starter:sushi-ai-japanese-restaurant",
   "name": "Sushi-Ai (Japanese Restaurant)",
   "category": "SIT_DOWN",
   "logo": "sushiai-32.png"
  },
  {
-  "id": "tendiedex:kyoto-japanese-steakhouse",
+  "id": "starter:kyoto-japanese-steakhouse",
   "name": "Kyoto (Japanese Steakhouse)",
   "category": "SIT_DOWN",
   "logo": "kyoto-32.png"
  },
  {
-  "id": "tendiedex:wings-and-rings",
+  "id": "starter:wings-and-rings",
   "name": "Wings and Rings",
   "category": "SIT_DOWN",
   "logo": "wnr.png"
  },
  {
-  "id": "tendiedex:dennys",
+  "id": "starter:dennys",
   "name": "Denny's",
   "category": "SIT_DOWN",
   "logo": "dennys-32.png"

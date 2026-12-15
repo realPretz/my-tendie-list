@@ -37,7 +37,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         navigateFallback: base + 'index.html',
         cleanupOutdatedCaches: true,
-        // Seed logos are not precached, so people who skip the TendieDex preload don't download them.
+        // Seed logos are not precached, so people who skip the starter-spots preload don't download them.
         // They are cached the first time they are used; the app also copies used seed logos into IndexedDB.
         globIgnores: ['**/logos/**'],
         runtimeCaching: [

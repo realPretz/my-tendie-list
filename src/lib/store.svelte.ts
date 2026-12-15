@@ -34,6 +34,7 @@ class AppState {
 
   async init() {
     try {
+      await db.migrateSeedIds();
       this.welcome = await db.needsWelcome();
       await this.reload();
     } catch (e) {
@@ -55,9 +56,9 @@ class AppState {
       const n = await this.run(() => db.completeWelcome(choice));
       await this.reload();
       this.welcome = false;
-      if (choice === 'tendiedex') {
+      if (choice === 'starter') {
         this.tab = 'PLAN_TO_TRY';
-        this.showToast('Loaded ' + n + ' TendieDex spots');
+        this.showToast('Loaded ' + n + ' starter spots');
         void this.warmLogos();
       }
     } catch (e) {
@@ -67,7 +68,7 @@ class AppState {
     }
   }
 
-  /** Settings: add the TendieDex spots that are missing. */
+  /** Settings: add the starter spots that are missing. */
   async loadSeedSpots(): Promise<number> {
     const n = await this.run(() => db.loadMissingSeedSpots());
     await this.reload();
@@ -148,7 +149,7 @@ class AppState {
     return n;
   }
 
-  /** Object URL for a TendieDex seed logo: the IndexedDB copy when available, otherwise the bundled file. */
+  /** Object URL for a starter-spot logo: the IndexedDB copy when available, otherwise the bundled file. */
   async seedLogoUrl(asset: string): Promise<string> {
     const key = SEED_LOGO_PREFIX + asset;
     const hit = this.urls.get(key);

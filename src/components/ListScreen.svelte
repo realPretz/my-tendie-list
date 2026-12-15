@@ -84,7 +84,7 @@
       <div class="empty-state" data-testid="empty-list">
         <img src={import.meta.env.BASE_URL + 'icons/icon-192.png'} alt="" width="88" height="88" />
         <h2>Your list is empty</h2>
-        <p>Add the restaurants, fast-food spots and frozen brands you try, rate their tenders, and snap a photo. You can also load the TendieDex spots from Settings.</p>
+        <p>Add the restaurants, fast-food spots and frozen brands you try, rate their tenders, and snap a photo. You can also load the starter spots from Settings.</p>
         <button class="filled-btn inline" onclick={() => (showAdd = true)}><Icon name="add" size={20} />Add your first spot</button>
       </div>
     {:else if app.query.trim() || app.category}
